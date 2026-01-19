@@ -10,6 +10,22 @@ const priceInput = document.getElementById("");
 const categoryInput = document.getElementById("");
 const descInput = document.getElementById("");
 
+
+// Debounced search input handler
+const searchInput = document.getElementById("search-input");
+
+let debounceTimeout;
+searchInput.addEventListener("input", function () {
+    clearTimeout(debounceTimeout);
+    debounceTimeout = setTimeout(async () => {
+        const query = searchInput.value.trim().toLowerCase();
+        statusEl.textContent = "Searching...";
+        // add logic to fetch and filter products based on query
+        renderProducts([]);
+        statusEl.textContent = "";
+    }, 300);
+});
+
 /* ======================
    READ (GET)
 ====================== */
