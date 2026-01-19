@@ -1,20 +1,20 @@
 const API_URL = "https://fakestoreapi.com/products";
 
-const productsEl = document.getElementById("products");
-const statusEl = document.getElementById("status");
-const form = document.getElementById("product-form");
+const productsEl = document.getElementById("");
+const statusEl = document.getElementById("");
+const form = document.getElementById("");
 
-const idInput = document.getElementById("product-id");
-const titleInput = document.getElementById("title");
-const priceInput = document.getElementById("price");
-const categoryInput = document.getElementById("category");
-const descInput = document.getElementById("description");
+const idInput = document.getElementById("");
+const titleInput = document.getElementById("");
+const priceInput = document.getElementById("");
+const categoryInput = document.getElementById("");
+const descInput = document.getElementById("");
 
 /* ======================
    READ (GET)
 ====================== */
 async function fetchProducts() {
-  statusEl.textContent = "Loading products...";
+  statusEl.textContent = "";
 
   const res = await fetch(API_URL);
   const data = await res.json();
@@ -27,19 +27,19 @@ function renderProducts(products) {
   productsEl.innerHTML = products
     .map((p) => `
     <div class="bg-white p-4 rounded shadow">
-      <img src="${p.image}" alt="${p.title}" class="w-full h-40 object-contain mb-2 rounded" />
-      <h3 class="font-semibold mb-1">${p.title}</h3>
-      <p class="text-sm text-gray-600">$${p.price}</p>
-      <p class="text-xs text-gray-500 mb-2">${p.category}</p>
+      <img src="" alt="" class="w-full h-40 object-contain mb-2 rounded" />
+      <h3 class="font-semibold mb-1"></h3>
+      <p class="text-sm text-gray-600"></p>
+      <p class="text-xs text-gray-500 mb-2"></p>
 
       <div class="flex gap-2">
         <button
-          onclick="editProduct(${p.id})"
+          onclick="editProduct()"
           class="flex-1 bg-yellow-400 text-sm py-1 rounded">
           Edit
         </button>
         <button
-          onclick="deleteProduct(${p.id})"
+          onclick="deleteProduct()"
           class="flex-1 bg-red-500 text-white text-sm py-1 rounded">
           Delete
         </button>
@@ -56,11 +56,7 @@ form.addEventListener("submit", async (e) => {
   e.preventDefault();
 
   const product = {
-    title: titleInput.value,
-    price: Number(priceInput.value),
-    category: categoryInput.value,
-    description: descInput.value,
-    image: "https://i.pravatar.cc",
+   
   };
 
   const id = idInput.value;
@@ -69,24 +65,15 @@ form.addEventListener("submit", async (e) => {
 
   if (id) {
     // UPDATE
-    await fetch(`${API_URL}/${id}`, {
-      method: "PUT",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify(product),
-    });
+    
   } else {
     // CREATE
-    await fetch(API_URL, {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify(product),
-    });
+    
   }
 
   form.reset();
   idInput.value = "";
   alert(id ? "Product updated successfully!" : "Product created successfully!");
-  fetchProducts();
 });
 
 /* ======================
@@ -96,11 +83,8 @@ async function editProduct(id) {
   const res = await fetch(`${API_URL}/${id}`);
   const p = await res.json();
 
+  // Fill form with product data
   idInput.value = p.id;
-  titleInput.value = p.title;
-  priceInput.value = p.price;
-  categoryInput.value = p.category;
-  descInput.value = p.description;
 
   window.scrollTo({ top: 0, behavior: "smooth" });
 }
@@ -113,11 +97,7 @@ async function deleteProduct(id) {
 
   statusEl.textContent = "Deleting product...";
 
-  await fetch(`${API_URL}/${id}`, {
-    method: "DELETE",
-  });
-
-  fetchProducts();
+  alert("Product deleted successfully!");
 }
 
 // Init
