@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Fake Store CRUD</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-100 min-h-screen">
+
+  <div class="max-w-6xl mx-auto p-6">
+    <h1 class="text-3xl font-bold text-center mb-6">
+      🛒 Fake Store CRUD (Vanilla JS)
+    </h1>
+
+    <!-- FORM -->
+    <form id="product-form" class="bg-white p-4 rounded shadow mb-6 space-y-3">
+      <input type="hidden" id="product-id" />
+
+      <input id="title" type="text" placeholder="Title"
+        class="w-full border p-2 rounded" required />
+
+      <input id="price" type="number" placeholder="Price"
+        class="w-full border p-2 rounded" required />
+
+      <input id="category" type="text" placeholder="Category"
+        class="w-full border p-2 rounded" required />
+
+      <textarea id="description" placeholder="Description"
+        class="w-full border p-2 rounded"></textarea>
+
+      <button
+        class="w-full bg-blue-600 text-white py-2 rounded hover:bg-blue-700">
+        Save Product
+      </button>
+    </form>
+
+    <!-- STATUS -->
+    <p id="status" class="text-center text-gray-500 mb-4"></p>
+
+    <!-- PRODUCT LIST -->
+    <div id="products"
+      class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4">
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
